@@ -1,28 +1,29 @@
 # StreamBox Catalog
 
-A React + Vite movie discovery interface built as an independent implementation of a streaming-catalog assignment.
+A responsive React + Vite movie discovery interface. Browse a curated catalog, search titles and credits, filter by genre, open title details, and keep a personal watchlist in this browser.
+
+**Live demo:** https://damnsunnyy.github.io/react-streaming-catalog/
 
 ## Features
 
 - Search by title, genre, director, or cast
-- Genre filters
-- Responsive movie grid
-- Save/remove titles from a personal watchlist
-- Detailed title modal
-- Featured hero section
-- Responsive layout for desktop, tablet, and mobile
+- Genre filters and responsive title grid
+- Browser-local watchlist that persists between visits
+- Detailed title modal and featured hero section
+- GitHub Actions lint, build, and GitHub Pages deployment on pushes to `main`
 
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Then open the local Vite URL shown in the terminal.
-
-## Production build
+## Build
 
 ```bash
+npm run lint
 npm run build
 ```
+
+The catalog uses bundled sample content; it does not stream films or provide a streaming service.

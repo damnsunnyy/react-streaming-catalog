@@ -10,7 +10,14 @@ function App() {
   const [query, setQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("All");
   const [selected, setSelected] = useState(null);
-  const [savedIds, setSavedIds] = useState([]);
+  const [savedIds, setSavedIds] = useState(() => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem("streambox-watchlist") || "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
   const [showSavedOnly, setShowSavedOnly] = useState(false);
 
   const visibleTitles = useMemo(() => {
@@ -26,9 +33,13 @@ function App() {
   }, [query, activeFilter, showSavedOnly, savedIds]);
 
   const toggleSaved = (id) => {
-    setSavedIds((current) => current.includes(id)
-      ? current.filter((savedId) => savedId !== id)
-      : [...current, id]);
+    setSavedIds((current) => {
+      const next = current.includes(id)
+        ? current.filter((savedId) => savedId !== id)
+        : [...current, id];
+      window.localStorage.setItem("streambox-watchlist", JSON.stringify(next));
+      return next;
+    });
   };
 
   return (
