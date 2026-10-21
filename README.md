@@ -1,8 +1,8 @@
 # StreamBox Catalog
 
-A responsive React + Vite movie discovery interface. Browse a curated catalog, search titles and credits, filter by genre, open title details, and keep a personal watchlist in this browser.
+**Live demo:** [https://damnsunnyy.github.io/react-streaming-catalog/](https://damnsunnyy.github.io/react-streaming-catalog/)
 
-**Live demo:** https://damnsunnyy.github.io/react-streaming-catalog/
+A responsive React + Vite movie discovery interface. Browse a curated catalog, search titles and credits, filter by genre, open title details, and keep a personal watchlist in this browser.
 
 ## Features
 
