@@ -27,13 +27,3 @@ npm run build
 ```
 
 The catalog uses bundled sample content; it does not stream films or provide a streaming service.
-
-## Project scope and engineering notes
-
-> **Project focus:** React-based film and streaming-catalogue interface.
-
-Distinguish catalogue metadata and watchlist interactions from licensed streaming playback. Avoid embedding unlicensed media or implying every entry is playable.
-
-### Verification status
-
-Build, automated tests, accessibility, responsive behaviour, deployment availability and Lighthouse metrics must be recorded from an actual run. No score or live availability is asserted until measured.
