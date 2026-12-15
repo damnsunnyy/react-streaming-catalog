@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest a focused catalog improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Product scope
+      options:
+        - label: This proposal keeps StreamBox a catalog prototype and does not imply licensed streaming.
+          required: true
