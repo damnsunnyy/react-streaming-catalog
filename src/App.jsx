@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { filterCatalog, readWatchlist, toggleSavedId, WATCHLIST_STORAGE_KEY } from "./catalog-utils.js";
 import catalog from "./data/catalog";
 import TitleCard from "./components/TitleCard";
 import DetailsPanel from "./components/DetailsPanel";
@@ -10,36 +11,25 @@ function App() {
   const [query, setQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("All");
   const [selected, setSelected] = useState(null);
-  const [savedIds, setSavedIds] = useState(() => {
-    try {
-      const saved = JSON.parse(window.localStorage.getItem("streambox-watchlist") || "[]");
-      return Array.isArray(saved) ? saved : [];
-    } catch {
-      return [];
-    }
-  });
+  const [savedIds, setSavedIds] = useState(() => readWatchlist(window.localStorage));
   const [showSavedOnly, setShowSavedOnly] = useState(false);
+  const [activeNav, setActiveNav] = useState("discover");
 
-  const visibleTitles = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
+  const visibleTitles = useMemo(
+    () => filterCatalog(catalog, { query, activeFilter, showSavedOnly, savedIds }),
+    [query, activeFilter, showSavedOnly, savedIds]
+  );
 
-    return catalog.filter((item) => {
-      const matchesText = !normalized || [item.title, item.genre, item.director, item.cast]
-        .some((value) => value.toLowerCase().includes(normalized));
-      const matchesGenre = activeFilter === "All" || item.genre === activeFilter;
-      const matchesSaved = !showSavedOnly || savedIds.includes(item.id);
-      return matchesText && matchesGenre && matchesSaved;
-    });
-  }, [query, activeFilter, showSavedOnly, savedIds]);
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(WATCHLIST_STORAGE_KEY, JSON.stringify(savedIds));
+    } catch {
+      // The catalog remains usable if browser storage is disabled or full.
+    }
+  }, [savedIds]);
 
   const toggleSaved = (id) => {
-    setSavedIds((current) => {
-      const next = current.includes(id)
-        ? current.filter((savedId) => savedId !== id)
-        : [...current, id];
-      window.localStorage.setItem("streambox-watchlist", JSON.stringify(next));
-      return next;
-    });
+    setSavedIds((current) => toggleSavedId(current, id));
   };
 
   return (
@@ -47,9 +37,9 @@ function App() {
       <header className="topbar">
         <div className="brand-mark" aria-label="StreamBox home">STREAM<span>BOX</span></div>
         <nav className="nav-links">
-          <button className="nav-active">Discover</button>
-          <button onClick={() => setShowSavedOnly(false)}>Catalog</button>
-          <button onClick={() => setShowSavedOnly(true)}>My List ({savedIds.length})</button>
+          <button className={activeNav === "discover" ? "nav-active" : ""} aria-pressed={activeNav === "discover"} onClick={() => { setActiveNav("discover"); setShowSavedOnly(false); setActiveFilter("All"); setQuery(""); }}>Discover</button>
+          <button className={activeNav === "catalog" ? "nav-active" : ""} aria-pressed={activeNav === "catalog"} onClick={() => { setActiveNav("catalog"); setShowSavedOnly(false); }}>Catalog</button>
+          <button className={activeNav === "saved" ? "nav-active" : ""} aria-pressed={activeNav === "saved"} onClick={() => { setActiveNav("saved"); setShowSavedOnly(true); }}>My List ({savedIds.length})</button>
         </nav>
         <label className="search-box">
           <span>⌕</span>
@@ -94,6 +84,7 @@ function App() {
                 onClick={() => {
                   setActiveFilter(filter);
                   setShowSavedOnly(false);
+                  setActiveNav("catalog");
                 }}
               >
                 {filter}
@@ -115,9 +106,9 @@ function App() {
             </div>
           ) : (
             <div className="empty-state">
-              <h3>Nothing matched that search.</h3>
-              <p>Try another title, genre, or director.</p>
-              <button className="secondary-action" onClick={() => { setQuery(""); setActiveFilter("All"); setShowSavedOnly(false); }}>Reset filters</button>
+              <h3>{showSavedOnly ? "Your watchlist is empty." : "Nothing matched that search."}</h3>
+              <p>{showSavedOnly ? "Save titles with the + button and they will appear here." : "Try another title, genre, or director."}</p>
+              <button className="secondary-action" onClick={() => { setQuery(""); setActiveFilter("All"); setShowSavedOnly(false); setActiveNav("catalog"); }}>Browse catalog</button>
             </div>
           )}
         </section>
