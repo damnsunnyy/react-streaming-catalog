@@ -41,3 +41,11 @@ test("watchlist loading recovers from malformed and non-array storage", () => {
   assert.deepEqual(readWatchlist({ getItem: () => JSON.stringify([1, 1, "2", null, {}]) }), [1, "2"]);
   assert.equal(WATCHLIST_STORAGE_KEY, "streambox-watchlist");
 });
+
+
+test("sorting supports rating, release year, and title without mutating the catalog", () => {
+  assert.deepEqual(filterCatalog(catalog, { sortBy: "rating" }).map((item) => item.id), [3, 2, 1]);
+  assert.deepEqual(filterCatalog(catalog, { sortBy: "year" }).map((item) => item.id), [3, 2, 1]);
+  assert.deepEqual(filterCatalog(catalog, { sortBy: "title" }).map((item) => item.id), [2, 3, 1]);
+  assert.deepEqual(catalog.map((item) => item.id), [1, 2, 3]);
+});
