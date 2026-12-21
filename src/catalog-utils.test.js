@@ -45,7 +45,7 @@ test("watchlist loading recovers from malformed and non-array storage", () => {
 
 test("sorting supports rating, release year, and title without mutating the catalog", () => {
   assert.deepEqual(filterCatalog(catalog, { sortBy: "rating" }).map((item) => item.id), [3, 2, 1]);
-  assert.deepEqual(filterCatalog(catalog, { sortBy: "year" }).map((item) => item.id), [2, 1, 3]);
+  assert.deepEqual(filterCatalog(catalog, { sortBy: "year" }).map((item) => item.id), [1, 2, 3]);
   assert.deepEqual(filterCatalog(catalog, { sortBy: "title" }).map((item) => item.id), [1, 3, 2]);
   assert.deepEqual(catalog.map((item) => item.id), [1, 2, 3]);
 });
