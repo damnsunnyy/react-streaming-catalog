@@ -22,10 +22,11 @@ export function filterCatalog(catalog, {
   activeFilter = "All",
   showSavedOnly = false,
   savedIds = [],
+  sortBy = "recommended",
 } = {}) {
   const normalized = String(query).trim().toLowerCase();
 
-  return catalog.filter((item) => {
+  const filtered = catalog.filter((item) => {
     const searchable = [item.title, item.genre, item.director, item.cast]
       .map((value) => String(value ?? "").toLowerCase());
     const matchesText = !normalized || searchable.some((value) => value.includes(normalized));
@@ -33,4 +34,9 @@ export function filterCatalog(catalog, {
     const matchesSaved = !showSavedOnly || savedIds.includes(item.id);
     return matchesText && matchesGenre && matchesSaved;
   });
+  const sorted = [...filtered];
+  if (sortBy === "rating") sorted.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0) || String(a.title).localeCompare(String(b.title)));
+  else if (sortBy === "year") sorted.sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0) || String(a.title).localeCompare(String(b.title)));
+  else if (sortBy === "title") sorted.sort((a, b) => String(a.title).localeCompare(String(b.title)));
+  return sorted;
 }

@@ -8,9 +8,9 @@ import {
 } from "./catalog-utils.js";
 
 const catalog = [
-  { id: 1, title: "Dangal", genre: "Drama", director: "Nitesh Tiwari", cast: "Aamir Khan" },
-  { id: 2, title: "Interstellar", genre: "Sci-Fi", director: "Christopher Nolan", cast: "Matthew McConaughey" },
-  { id: 3, title: "Inception", genre: "Sci-Fi", director: "Christopher Nolan", cast: "Leonardo DiCaprio" },
+  { id: 1, title: "Dangal", genre: "Drama", director: "Nitesh Tiwari", cast: "Aamir Khan", rating: 8.3, year: 2016 },
+  { id: 2, title: "Interstellar", genre: "Sci-Fi", director: "Christopher Nolan", cast: "Matthew McConaughey", rating: 8.7, year: 2014 },
+  { id: 3, title: "Inception", genre: "Sci-Fi", director: "Christopher Nolan", cast: "Leonardo DiCaprio", rating: 8.8, year: 2010 },
 ];
 
 test("search matches title, genre, director, and cast case-insensitively", () => {
@@ -40,4 +40,12 @@ test("watchlist loading recovers from malformed and non-array storage", () => {
   assert.deepEqual(readWatchlist({ getItem: () => JSON.stringify({ id: 1 }) }), []);
   assert.deepEqual(readWatchlist({ getItem: () => JSON.stringify([1, 1, "2", null, {}]) }), [1, "2"]);
   assert.equal(WATCHLIST_STORAGE_KEY, "streambox-watchlist");
+});
+
+
+test("sorting supports rating, release year, and title without mutating the catalog", () => {
+  assert.deepEqual(filterCatalog(catalog, { sortBy: "rating" }).map((item) => item.id), [3, 2, 1]);
+  assert.deepEqual(filterCatalog(catalog, { sortBy: "year" }).map((item) => item.id), [1, 2, 3]);
+  assert.deepEqual(filterCatalog(catalog, { sortBy: "title" }).map((item) => item.id), [1, 3, 2]);
+  assert.deepEqual(catalog.map((item) => item.id), [1, 2, 3]);
 });

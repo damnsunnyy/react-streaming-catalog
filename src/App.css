@@ -91,3 +91,9 @@ dd { margin: 0; color: #d4d4d9; font-size: 13px; line-height: 1.5; }
   outline-offset: 3px;
 }
 .nav-links button[aria-pressed="true"] { color: #f3f0ff; }
+
+
+.catalog-controls{display:flex;align-items:center;gap:18px;justify-content:flex-end}
+.sort-control{display:flex;align-items:center;gap:8px;color:var(--muted,#8b8b8b);font-size:12px}
+.sort-control select{border:1px solid var(--line,#333);border-radius:8px;background:var(--surface,#151515);color:inherit;padding:8px 10px;font:inherit}
+@media(max-width:560px){.catalog-controls{justify-content:space-between;gap:8px}.sort-control{font-size:11px}.sort-control select{max-width:150px}}

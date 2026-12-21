@@ -13,11 +13,12 @@ function App() {
   const [selected, setSelected] = useState(null);
   const [savedIds, setSavedIds] = useState(() => readWatchlist(window.localStorage));
   const [showSavedOnly, setShowSavedOnly] = useState(false);
+  const [sortBy, setSortBy] = useState("recommended");
   const [activeNav, setActiveNav] = useState("discover");
 
   const visibleTitles = useMemo(
-    () => filterCatalog(catalog, { query, activeFilter, showSavedOnly, savedIds }),
-    [query, activeFilter, showSavedOnly, savedIds]
+    () => filterCatalog(catalog, { query, activeFilter, showSavedOnly, savedIds, sortBy }),
+    [query, activeFilter, showSavedOnly, savedIds, sortBy]
   );
 
   useEffect(() => {
@@ -73,7 +74,17 @@ function App() {
               <p className="eyebrow">CURATED FOR YOU</p>
               <h2>{showSavedOnly ? "Your watchlist" : "Browse titles"}</h2>
             </div>
-            <p className="result-count">{visibleTitles.length} titles</p>
+            <div className="catalog-controls">
+              <p className="result-count">{visibleTitles.length} titles</p>
+              <label className="sort-control">Sort
+                <select value={sortBy} onChange={(event) => setSortBy(event.target.value)} aria-label="Sort titles">
+                  <option value="recommended">Recommended</option>
+                  <option value="rating">Highest rated</option>
+                  <option value="year">Newest releases</option>
+                  <option value="title">Title A–Z</option>
+                </select>
+              </label>
+            </div>
           </div>
 
           <div className="filter-row">
